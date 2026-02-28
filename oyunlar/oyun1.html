@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Geri Dönüşüm Oyunu</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: #f1f8e9;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+}
+
+#score {
+    font-size: 24px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>♻️ Doğru Kutuyu Seç!</h1>
+<p id="item">Plastik Şişe</p>
+
+<button onclick="check('mavi')">Mavi Kutu</button>
+<button onclick="check('yesil')">Yeşil Kutu</button>
+<button onclick="check('sari')">Sarı Kutu</button>
+
+<div id="score">Puan: 0</div>
+
+<script>
+let score = 0;
+
+function check(choice) {
+    let correct = "mavi"; // Plastik için doğru kutu
+    
+    if(choice === correct) {
+        score += 10;
+        alert("Doğru! 🎉");
+    } else {
+        score -= 5;
+        alert("Yanlış ❌");
+    }
+    
+    document.getElementById("score").innerText = "Puan: " + score;
+}
+</script>
+
+</body>
+</html>
